@@ -10,6 +10,7 @@ class Submission extends Model
     use HasFactory;
 
     protected $fillable = [
+        'entry_id',
         'filipino_word',
         'ybanag_translation',
         'pronunciation',
@@ -22,4 +23,9 @@ class Submission extends Model
         'submitted_ip',
         'user_agent',
     ];
+
+    public function entry()
+    {
+        return $this->belongsTo(Entry::class, 'entry_id');
+    }
 }

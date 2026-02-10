@@ -25,7 +25,7 @@ class SubmissionController extends Controller
         DB::transaction(function () use ($submission) {
             
             // ✅ Automatically add to Entry table
-            Entry::create([
+            $entry = Entry::create([
                 'filipino_word' => $submission->filipino_word,
                 'ybanag_translation' => $submission->ybanag_translation,
                 'pronunciation' => $submission->pronunciation,
@@ -39,6 +39,7 @@ class SubmissionController extends Controller
             
             // ✅ Automatically add to Dictionary table
             Dictionary::create([
+                'entry_id' => $entry->id,
                 'filipino_word' => $submission->filipino_word,
                 'ybanag_translation' => $submission->ybanag_translation,
                 'pronunciation' => $submission->pronunciation,
@@ -49,6 +50,7 @@ class SubmissionController extends Controller
 
             // ✅ Automatically add to Translation table
             Translation::create([
+                'entry_id' => $entry->id,
                 'filipino_word' => $submission->filipino_word,
                 'ybanag_translation' => $submission->ybanag_translation,
                 'pronunciation_audio' => $submission->pronunciation_audio ? 'audio/' . $submission->pronunciation_audio : null,

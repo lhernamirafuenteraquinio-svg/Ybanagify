@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('submissions', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('entry_id')->nullable();
 
             // Word details
             $table->string('filipino_word');

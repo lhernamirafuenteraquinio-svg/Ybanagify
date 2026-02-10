@@ -300,6 +300,35 @@
 
 @push('styles')
 <style>
+    .letter-btn {
+        border-color: var(--brown) !important;
+        color: var(--brown) !important;
+        transition: 0.25s ease-in-out;
+        font-weight: 600;
+    }
+
+    .letter-btn:hover {
+        background-color: var(--brown) !important;
+        color: white !important;
+    }
+
+    .letter-btn.btn-primary {
+        background-color: var(--brown) !important;
+        border-color: var(--brown) !important;
+        color: white !important;
+    }
+
+    /* Reset button */ 
+    #resetLetter {
+        font-weight: 600;
+        transition: 0.25s ease-in-out;
+    }
+
+    #resetLetter:hover {
+
+        color: white !important;
+    }
+
     /* ✏️ Animated Contribute Button */
     .contribute-btn {
         animation: floatGlow 3s ease-in-out infinite;
